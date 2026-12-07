@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17211d">
+    <title>Bildreaktionsstudie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="survey-config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="Bildreaktionsstudie – Startseite">
+        <span class="brand-mark" aria-hidden="true">IR</span>
+        <span>BILDREAKTION <span class="brand-muted">/ STUDIE 01</span></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="text-button" id="restart-button" type="button">↺ <span>Studie neu starten</span></button>
+        <button class="finish-button" id="finish-button" type="button" hidden>End survey <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main id="app" class="page-shell" aria-live="polite"></main>
+  </body>
+</html>
