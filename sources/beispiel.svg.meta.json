@@ -1,0 +1,26 @@
+{
+  "title": "Beispiel einer eigens erstellten Quelle",
+  "origin": "Für die Demonstration dieser Website erstellt",
+  "author": "Projektbeispiel",
+  "date": "2026-12-07",
+  "questions": {
+    "qualified": {
+      "answer": -1
+    },
+    "documented": {
+      "answer": 0,
+      "explanation": "Die Grafik ist ein Demo-Beispiel und enthält keine Belege oder nachvollziehbaren Quellenangaben."
+    },
+    "neutral": {
+      "answer": 1,
+      "explanation": "Die Grafik wurde eigens als neutrales Beispiel erstellt und vertritt keine politische Position."
+    },
+    "upToDate": {
+      "answer": 0
+    },
+    "verifiable": {
+      "answer": 0,
+      "explanation": "Die dargestellte Grafik enthält keine überprüfbaren Tatsachenbehauptungen."
+    }
+  }
+}

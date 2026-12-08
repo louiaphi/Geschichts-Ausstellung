@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <rect width="900" height="620" fill="#dce3d3"/>
+  <rect x="54" y="52" width="792" height="516" fill="#f3f1e8" stroke="#647451" stroke-width="2"/>
+  <path d="M92 150H808M92 475H808" stroke="#bcc6ad" stroke-width="2"/>
+  <circle cx="450" cy="292" r="118" fill="#c4ec67"/>
+  <path d="M450 174L485 275L592 292L485 309L450 410L415 309L308 292L415 275Z" fill="#26352b"/>
+  <text x="450" y="118" fill="#26352b" font-family="Georgia,serif" font-size="38" text-anchor="middle">BEISPIELQUELLE</text>
+  <text x="450" y="522" fill="#647451" font-family="monospace" font-size="18" text-anchor="middle">EIGENS FÜR DIE DEMO ERSTELLT</text>
+</svg>

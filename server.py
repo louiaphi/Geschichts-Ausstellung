@@ -1,5 +1,6 @@
 import json
 import errno
+import socket
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import os
@@ -164,6 +165,15 @@ class StudyRequestHandler(SimpleHTTPRequestHandler):
         self.wfile.write(payload)
 
 
+class StudyHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 if __name__ == "__main__":
     APP_NUMBER = sys.argv[1] if len(sys.argv) > 1 else ""
     if APP_NUMBER not in {"1", "2"}:
@@ -171,21 +181,21 @@ if __name__ == "__main__":
     requested_port = int(os.environ.get("PORT", "8000"))
     address = ("127.0.0.1", requested_port)
     try:
-        server = ThreadingHTTPServer(address, StudyRequestHandler)
+        server = StudyHTTPServer(address, StudyRequestHandler)
     except OSError as error:
         if error.errno != errno.EADDRINUSE:
             raise
         server = None
         for port in range(requested_port + 1, min(requested_port + 21, 65536)):
             try:
-                server = ThreadingHTTPServer(("127.0.0.1", port), StudyRequestHandler)
+                server = StudyHTTPServer(("127.0.0.1", port), StudyRequestHandler)
                 break
             except OSError as port_error:
                 if port_error.errno != errno.EADDRINUSE:
                     raise
         if server is None:
-            server = ThreadingHTTPServer(("127.0.0.1", 0), StudyRequestHandler)
+            server = StudyHTTPServer(("127.0.0.1", 0), StudyRequestHandler)
 
     app_name = "Bildreaktionsstudie" if APP_NUMBER == "1" else "Fakt oder Fälschung"
-    print(app_name + " verfügbar unter http://127.0.0.1:" + str(server.server_address[1]))
+    print(app_name + " verfügbar unter http://127.0.0.1:" + str(server.server_address[1]), flush=True)
     server.serve_forever()
