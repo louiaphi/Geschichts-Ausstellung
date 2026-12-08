@@ -22,6 +22,8 @@ Reihenfolge gestellt.
 Unterstützte Formate: JPG, PNG, GIF, WEBP, AVIF, BMP, SVG, MP4, M4V, MOV,
 MPEG, MPG und WEBM.
 
-Starte diese Website mit `./run 2` im App1-Ordner. Die Serveradresse wird im
-Terminal angezeigt; wenn Port 8000 schon belegt ist, wird automatisch ein
-freier Folgeport gewählt.
+Starte diese Website im App1-Ordner mit `run.cmd 2` unter Windows oder
+`sh ./run 2` in einem Linux-/Remote-VS-Code-Terminal. In einer Remote-VS-Code-
+Sitzung öffne auf dem iPad den weitergeleiteten Port im Ports-Bereich. Die
+Serveradresse wird im Terminal angezeigt; wenn Port 8000 schon belegt ist,
+wird automatisch ein freier Folgeport gewählt.

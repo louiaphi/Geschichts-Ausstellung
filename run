@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")"
+
+if [ "$#" -ne 1 ]; then
+  printf 'Usage: %s 1|2\n' "$0" >&2
+  exit 2
+fi
+
+case "$1" in
+  1|2) app_number=$1 ;;
+  *)
+    printf 'Usage: %s 1|2\n' "$0" >&2
+    exit 2
+    ;;
+esac
+
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 server.py "$app_number"
+elif command -v python >/dev/null 2>&1; then
+  exec python server.py "$app_number"
+else
+  printf 'Python 3 was not found. Install Python and try again.\n' >&2
+  exit 127
+fi

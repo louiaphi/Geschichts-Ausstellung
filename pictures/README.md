@@ -9,5 +9,6 @@ their order. Make sure the configured number does not exceed the number of
 image files in this folder. After adding or removing files, refresh the study
 page to rescan the folder.
 
-In PowerShell, run `./run 1` from the App1 folder. Then open
-`http://127.0.0.1:8000`.
+From the App1 folder, start this site with `run.cmd 1` on Windows or
+`sh ./run 1` in a Linux/remote VS Code terminal. In a VS Code remote session,
+open the forwarded port from the Ports panel on your iPad.
