@@ -16,6 +16,9 @@ Fragen-Schlüssel: `qualified` (Fachkenntnis), `documented` (Belege),
 `upToDate` (Aktualität) und `verifiable` (Überprüfbarkeit und Abgleich mit
 anderen Quellen).
 
+Pro Quelle werden alle anwendbaren Fragen in der im Quiz festgelegten
+Reihenfolge gestellt.
+
 Unterstützte Formate: JPG, PNG, GIF, WEBP, AVIF, BMP, SVG, MP4, M4V, MOV,
 MPEG, MPG und WEBM.
 

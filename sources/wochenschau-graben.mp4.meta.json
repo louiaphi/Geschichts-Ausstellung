@@ -1,0 +1,30 @@
+{
+  "title": "Wochenschau über Arbeiter, die freiwillig Schützengräben graben",
+  "origin": "Wochenschau",
+  "author": "Wochenschau",
+  "date": "ca. 1943-1944",
+  "questions": {
+    "qualified": {
+      "answer": -1
+    },
+    "documented": {
+      "answer": 1,
+      "explanation": "Ja, die Aufnahmen sind mit Videos von hunderten von deutschen Arbeitern, die Gräben gruben belegt. Ob sie dies allerdings tatsächlich freiwillig taten ist unklar. Auch wird verschwiegen, dass diese Arbeiten nur minimalen Nutzen hatten, und Deutschland von den Alliierten zurückgedränt wurde. Die Wahrheit wird verdreht, indem nur positive Nachrichten berichtet werden."
+    },
+    "neutral": {
+      "answer": 0,
+      "explanation": "Die Wochenschau war keine neutrale Informationsquelle, sondern stand unter Aufsicht der Nazi Regierung"
+    },
+    "languageNeutral": {
+      "answer": 0,
+      "explanation": "Die Arbeiter werden stark gelobt ('vom großsartigen Geist des deutschen Arbeiters). Dennoch ist dies noch relativ harmlos im Vergleich zu anderen Berichten der Wochenschau"
+    },
+    "upToDate": {
+      "answer": -1
+    },
+    "verifiable": {
+      "answer": -1,
+      "explanation": "Nein, da die A"
+    }
+  }
+}

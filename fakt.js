@@ -13,7 +13,11 @@
   let sources = [];
   let remainingSources = [];
   let currentSource = null;
+  let currentQuestions = [];
+  let currentQuestionIndex = 0;
   let currentQuestion = null;
+  let totalQuestionCount = 0;
+  let completedQuestionCount = 0;
   let answered = false;
 
   function escapeHtml(value) {
@@ -37,14 +41,17 @@
 
   function renderWelcome() {
     currentSource = null;
+    currentQuestions = [];
+    currentQuestionIndex = 0;
     currentQuestion = null;
+    completedQuestionCount = 0;
     answered = false;
     app.innerHTML =
       '<section class="hero">' +
         '<div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> Ein Quellencheck</p>' +
           '<h1>Fakt oder<br><em>Fälschung?</em></h1>' +
           '<p class="lead">Finde es heraus, indem du die Quellen analysierst.</p>' +
-          '<p class="body-copy">Prüfe Herkunft, Belege und Aussagekraft. Zu jeder Quelle beantworten wir eine passende Frage und erklären dir danach die Hintergründe.</p>' +
+          '<p class="body-copy">Prüfe Herkunft, Belege und Aussagekraft. Zu jeder Quelle beantworten wir alle passenden Fragen und erklären dir danach die Hintergründe.</p>' +
           '<button class="primary-button" id="start-button" type="button">Start <span aria-hidden="true">→</span></button>' +
           '<p class="small-note">' + sources.length + ' Quelle' + (sources.length === 1 ? "" : "n") + ' bereit</p>' +
         '</div>' +
@@ -57,14 +64,15 @@
   function showNextSource() {
     if (!remainingSources.length) remainingSources = shuffle(sources);
     currentSource = remainingSources.pop();
-    const applicableQuestions = questionDefinitions.filter(function (question) {
+    currentQuestions = questionDefinitions.filter(function (question) {
       return currentSource.questionIds.includes(question.id);
     });
-    if (!applicableQuestions.length) {
+    if (!currentQuestions.length) {
       renderError("Die Metadaten für „" + currentSource.name + "“ enthalten keine anwendbaren Fragen.");
       return;
     }
-    currentQuestion = applicableQuestions[Math.floor(Math.random() * applicableQuestions.length)];
+    currentQuestionIndex = 0;
+    currentQuestion = currentQuestions[currentQuestionIndex];
     answered = false;
     renderQuestion();
   }
@@ -89,12 +97,15 @@
 
   function renderQuestion() {
     const questionNumber = sources.length - remainingSources.length;
+    const questionProgress = totalQuestionCount
+      ? Math.round((completedQuestionCount + 1) / totalQuestionCount * 100)
+      : 0;
     app.innerHTML =
       '<section class="quiz-view">' +
         '<div class="quiz-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> Quelle analysieren</p><h1>Fakt oder Fälschung?</h1></div><p class="question-count">QUELLE <strong>' + String(questionNumber).padStart(2, "0") + '</strong> <span>/ ' + String(sources.length).padStart(2, "0") + '</span></p></div>' +
-        '<div class="progress-track"><span style="width:' + (questionNumber / sources.length * 100) + '%"></span></div>' +
+        '<div class="progress-track"><span style="width:' + questionProgress + '%"></span></div>' +
         '<div class="source-layout"><figure class="source-frame">' + renderMedia() + '<figcaption><span>QUELLENMATERIAL</span><span>' + escapeHtml(currentSource.name) + '</span></figcaption></figure>' +
-        '<section class="question-panel"><p class="question-kicker">DEINE EINSCHÄTZUNG</p><h2>' + escapeHtml(currentQuestion.text) + '</h2>' +
+        '<section class="question-panel"><p class="question-kicker">DEINE EINSCHÄTZUNG · FRAGE ' + String(currentQuestionIndex + 1).padStart(2, "0") + ' / ' + String(currentQuestions.length).padStart(2, "0") + '</p><h2>' + escapeHtml(currentQuestion.text) + '</h2>' +
           '<div class="answer-buttons"><button class="answer-button" data-answer="0" type="button"><span>01</span>Nein</button><button class="answer-button" data-answer="1" type="button"><span>02</span>Ja</button></div>' +
           '<div id="feedback"></div>' +
         '</section></div>' +
@@ -141,13 +152,17 @@
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "HTTP " + response.status);
+      completedQuestionCount += 1;
 
       const explanation = typeof result.explanation === "string" && result.explanation.trim()
         ? '<p class="explanation">' + escapeHtml(result.explanation) + '</p>'
         : "";
-      const nextLabel = remainingSources.length
-        ? "Nächste Quelle"
-        : "Alle Quellen gesehen – erneut starten";
+      const hasNextQuestion = currentQuestionIndex + 1 < currentQuestions.length;
+      const nextLabel = hasNextQuestion
+        ? "Nächste Frage"
+        : remainingSources.length
+          ? "Nächste Quelle"
+          : "Alle Fragen beantwortet – erneut starten";
 
       app.querySelectorAll("[data-answer]").forEach(function (button) {
         const selected = Number(button.getAttribute("data-answer"));
@@ -159,11 +174,17 @@
         '<section class="feedback-card ' + (result.correct ? "is-correct" : "is-wrong") + '" role="status">' +
           '<p class="feedback-status">' + (result.correct ? "Richtig eingeschätzt" : "Leider falsch eingeschätzt") + '</p>' +
           explanation + renderSourceDetails(result.metadata) +
-          '<button class="primary-button next-button" id="next-source" type="button">' + nextLabel + ' <span aria-hidden="true">→</span></button>' +
+          '<button class="primary-button next-button" id="next-step" type="button">' + nextLabel + ' <span aria-hidden="true">→</span></button>' +
         '</section>';
-      document.getElementById("next-source").addEventListener("click", function () {
-        if (remainingSources.length) showNextSource();
-        else {
+      document.getElementById("next-step").addEventListener("click", function () {
+        if (hasNextQuestion) {
+          currentQuestionIndex += 1;
+          currentQuestion = currentQuestions[currentQuestionIndex];
+          answered = false;
+          renderQuestion();
+        } else if (remainingSources.length) {
+          showNextSource();
+        } else {
           remainingSources = [];
           renderWelcome();
         }
@@ -189,6 +210,9 @@
         renderError("Im Ordner „sources/“ wurden keine Quellen mit passenden Metadaten gefunden.");
         return;
       }
+      totalQuestionCount = sources.reduce(function (count, source) {
+        return count + source.questionIds.length;
+      }, 0);
       renderWelcome();
     } catch (error) {
       renderError(error.message);
