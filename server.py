@@ -17,6 +17,7 @@ QUESTION_IDS = {
     "qualified",
     "documented",
     "neutral",
+    "languageNeutral",
     "upToDate",
     "verifiable",
 }

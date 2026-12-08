@@ -4,8 +4,9 @@
   const app = document.getElementById("app");
   const questionDefinitions = [
     { id: "qualified", text: "Ist die Person fachlich qualifiziert, über das Thema zu sprechen?" },
-    { id: "documented", text: "Ist alles ausreichend dokumentiert?" },
+    { id: "documented", text: "Sind alle Informationen ausreichend belegt?" },
     { id: "neutral", text: "Ist die Quelle neutral und nicht politisch motiviert?" },
+    { id: "languageNeutral", text: "Ist die Sprache neutral?" },
     { id: "upToDate", text: "Sind die Informationen noch aktuell?" },
     { id: "verifiable", text: "Ist die Quelle überprüfbar und stimmen die Angaben mit anderen Quellen überein?" }
   ];

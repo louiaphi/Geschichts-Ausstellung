@@ -12,8 +12,9 @@ fehlende Erklärungen werden nicht angezeigt. Das `beispiel.svg` samt
 `beispiel.svg.meta.json` zeigt ein vollständiges Beispiel.
 
 Fragen-Schlüssel: `qualified` (Fachkenntnis), `documented` (Belege),
-`neutral` (Neutralität), `upToDate` (Aktualität) und `verifiable`
-(Überprüfbarkeit und Abgleich mit anderen Quellen).
+`neutral` (politische Neutralität), `languageNeutral` (neutrale Sprache),
+`upToDate` (Aktualität) und `verifiable` (Überprüfbarkeit und Abgleich mit
+anderen Quellen).
 
 Unterstützte Formate: JPG, PNG, GIF, WEBP, AVIF, BMP, SVG, MP4, M4V, MOV,
 MPEG, MPG und WEBM.

@@ -1,0 +1,30 @@
+{
+  "title": "Wochenschau über die Rolle der Briten beim Start des 2. WK",
+  "origin": "Wochenschau Nr. 470",
+  "author": "Wochenschau",
+  "date": "07.09.1939",
+  "questions": {
+    "qualified": {
+      "answer": -1
+    },
+    "documented": {
+      "answer": 0,
+      "explanation": "Der Behauptung die Briten hätten die Polen dazu überzeugt Deutschland anzugreifen, ist nicht nur nicht ausreichend belegt, sondern auch eine klare Lüge, da die Deutschen es waren, die in Polen einmaschiert sind."
+    },
+    "neutral": {
+      "answer": 0,
+      "explanation": "Die Wochenschau war keine neutrale Informationsquelle, sondern stand unter Aufsicht der Nazi Regierung"
+    },
+    "languageNeutral": {
+      "answer": 0,
+      "explanation": "Nein, es werden abwertende Phrasen wie \"die Englischen Heuchler\" verwendet."
+    },
+    "upToDate": {
+      "answer": -1
+    },
+    "verifiable": {
+      "answer": 0,
+      "explanation": "Nein, die Behauptung stimmt nicht mit anderen Quellen überein, da sie falsch ist und die Deutschen es waren, die in Polen einmaschiert sind."
+    }
+  }
+}

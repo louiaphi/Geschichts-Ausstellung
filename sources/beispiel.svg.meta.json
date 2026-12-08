@@ -15,6 +15,9 @@
       "answer": 1,
       "explanation": "Die Grafik wurde eigens als neutrales Beispiel erstellt und vertritt keine politische Position."
     },
+    "languageNeutral": {
+      "answer": -1
+    },
     "upToDate": {
       "answer": 0
     },
